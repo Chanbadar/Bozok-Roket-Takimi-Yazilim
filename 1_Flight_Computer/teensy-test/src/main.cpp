@@ -120,8 +120,10 @@ void loop() {
     if (iv.itgOk)  Serial.printf("  Jiro (d/s): X=%+6.1f Y=%+6.1f Z=%+6.1f\n", iv.gx, iv.gy, iv.gz);
     if (iv.hmcOk)  Serial.printf("  Manyetik: X=%+5.1f Y=%+5.1f Z=%+5.1f | Pusula: %.1f deg\n", iv.mx, iv.my, iv.mz, iv.heading);
     Serial.printf("  GPS Bayt: %lu | UTC: %s | Uydu: %d | Fix: %d\n", gv.gelenBayt, gv.utcZaman, gv.uyduSayisi, gv.fixDurumu);
+    Serial.printf("  GPS Son Cumle: %s\n", gv.sonCumle);
 
     char csvSatir[320];
+
     snprintf(csvSatir, sizeof(csvSatir),
              "%lu,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%lu,%s,%d,%d,%.6f,%.6f,%.1f",
              millis(),

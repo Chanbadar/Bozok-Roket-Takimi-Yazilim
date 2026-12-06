@@ -58,7 +58,7 @@ bool baroOku(BaroCihaz &baro, BaroOkuma &out) {
   baro.bus->beginTransmission(baro.addr);
   baro.bus->write(0x48);
   if (baro.bus->endTransmission() != 0) return false;
-  delay(9);
+  delay(10);
 
   baro.bus->beginTransmission(baro.addr);
   baro.bus->write(0x00);
@@ -72,7 +72,7 @@ bool baroOku(BaroCihaz &baro, BaroOkuma &out) {
   baro.bus->beginTransmission(baro.addr);
   baro.bus->write(0x58);
   if (baro.bus->endTransmission() != 0) return false;
-  delay(9);
+  delay(10);
 
   baro.bus->beginTransmission(baro.addr);
   baro.bus->write(0x00);

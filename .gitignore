@@ -22,3 +22,4 @@ flight_data/
 .idea/
 .DS_Store
 Thumbs.db
+.pio/

@@ -5,7 +5,7 @@
 
 static uint8_t gpsRxTampon[512];
 
-void GpsModul::begin(HardwareSerial &port, uint32_t baud) {
+void GpsModul::begin(HardwareSerialIMXRT &port, uint32_t baud) {
   _port = &port;
   _port->addMemoryForRead(gpsRxTampon, sizeof(gpsRxTampon));
   _port->begin(baud);

@@ -16,12 +16,12 @@ struct GpsVeri {
 
 class GpsModul {
 public:
-  void begin(HardwareSerial &port, uint32_t baud);
+  void begin(HardwareSerialIMXRT &port, uint32_t baud);
   void poll();
   const GpsVeri &veri() const { return _veri; }
 
 private:
-  HardwareSerial* _port = &Serial1;
+  HardwareSerialIMXRT* _port = &Serial1;
   GpsVeri _veri;
   char _buf[128] = "";
   int _idx = 0;

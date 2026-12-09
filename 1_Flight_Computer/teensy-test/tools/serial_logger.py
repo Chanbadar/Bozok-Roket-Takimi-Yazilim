@@ -2,6 +2,7 @@ import argparse
 import datetime
 import os
 import sys
+from typing import Optional
 
 try:
     import serial
@@ -11,7 +12,7 @@ except ImportError:
     sys.exit(1)
 
 
-def port_bul(secilen_port: str | None) -> str:
+def port_bul(secilen_port: Optional[str]) -> str:
     if secilen_port:
         return secilen_port
 
@@ -30,10 +31,15 @@ def port_bul(secilen_port: str | None) -> str:
 
 
 def main() -> None:
+    varsayilan_data_dir = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "src",
+        "data",
+    )
     parser = argparse.ArgumentParser(description="Teensy seri portunu ekrana ve CSV/LOG dosyasina kaydeder.")
     parser.add_argument("--port", default=None, help="Seri port (/dev/ttyACM0 veya COM3). Bos birakilirsa otomatik arar.")
     parser.add_argument("--baud", type=int, default=115200, help="Baud hizi (varsayilan: 115200)")
-    parser.add_argument("--out-dir", default="src/data", help="Kayit klasoru (varsayilan: src/data)")
+    parser.add_argument("--out-dir", default=varsayilan_data_dir, help="Kayit klasoru (varsayilan: teensy-test/src/data)")
     args = parser.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)

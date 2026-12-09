@@ -113,7 +113,13 @@ void loop() {
     const GpsVeri &gv = gps.veri();
 
     Serial.println("--------------------------------------------------------------------------------");
-    Serial.printf("[ZAMAN: %lu ms]\n", millis());
+    unsigned long gecenMs = millis();
+    unsigned long toplamSn = gecenMs / 1000;
+    unsigned long saat = toplamSn / 3600;
+    unsigned long dk   = (toplamSn % 3600) / 60;
+    unsigned long sn   = toplamSn % 60;
+   
+    Serial.printf("[ZAMAN: %02lu:%02lu:%02lu (%lu ms)]\n", saat, dk, sn, gecenMs);
     if (b1.ok) Serial.printf("  Baro-1 (%s 0x%02X): %.2f hPa | %.2f C | Irtifa: %.2f m\n", baro1.hatAdi, baro1.addr, b1.basinc, b1.sicaklik, b1.irtifa);
     if (b2.ok) Serial.printf("  Baro-2 (%s 0x%02X): %.2f hPa | %.2f C | Irtifa: %.2f m\n", baro2.hatAdi, baro2.addr, b2.basinc, b2.sicaklik, b2.irtifa);
     if (iv.adxlOk) Serial.printf("  Ivme (g): X=%+5.2f Y=%+5.2f Z=%+5.2f\n", iv.ax, iv.ay, iv.az);
@@ -121,7 +127,19 @@ void loop() {
     if (iv.hmcOk)  Serial.printf("  Manyetik: X=%+5.1f Y=%+5.1f Z=%+5.1f | Pusula: %.1f deg\n", iv.mx, iv.my, iv.mz, iv.heading);
     Serial.printf("  GPS Bayt: %lu | UTC: %s | Uydu: %d | Fix: %d\n", gv.gelenBayt, gv.utcZaman, gv.uyduSayisi, gv.fixDurumu);
     Serial.printf("  GPS Son Cumle: %s\n", gv.sonCumle);
+     if (gv.fixDurumu > 0 && gv.konumGecerli) {
+      char enlemYon  = (gv.enlem  >= 0.0f) ? 'N' : 'S';
+      char boylamYon = (gv.boylam >= 0.0f) ? 'E' : 'W';
+      float enlemAbs  = (gv.enlem  < 0.0f) ? -gv.enlem  : gv.enlem;
+      float boylamAbs = (gv.boylam < 0.0f) ? -gv.boylam : gv.boylam;
 
+      Serial.printf("  Konum: %.6f %c, %.6f %c | Irtifa: %.1f m\n",
+                    enlemAbs, enlemYon, boylamAbs, boylamYon, gv.irtifa);
+      Serial.printf("  Google Maps: https://maps.google.com/?q=%.6f,%.6f\n",
+                    gv.enlem, gv.boylam);
+    } else {
+      Serial.println("  Konum: Bekleniyor (Fix yok)");
+    }
     char csvSatir[320];
 
     snprintf(csvSatir, sizeof(csvSatir),

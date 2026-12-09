@@ -23,4 +23,7 @@ flight_data/
 .DS_Store
 Thumbs.db
 .pio/
-.pio/
+.env
+.env.*
+1_Flight_Computer/teensy-test/src/data/
+
